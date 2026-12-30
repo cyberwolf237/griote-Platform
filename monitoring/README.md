@@ -87,6 +87,8 @@ docker exec griote-alertmanager amtool --alertmanager.url=http://127.0.0.1:9093 
 | `UnauthorizedSpike` | warning | [UnauthorizedSpike.md](runbooks/UnauthorizedSpike.md) |
 | `SlowResponses` | warning | [SlowResponses.md](runbooks/SlowResponses.md) |
 | `HighMemoryUsage` | critical | [HighMemoryUsage.md](runbooks/HighMemoryUsage.md) |
+| `TlsCertificateExpiringSoon` | warning | [TlsCertificateExpiry.md](runbooks/TlsCertificateExpiry.md) |
+| `TlsCertificateExpiryCritical` | critical | [TlsCertificateExpiry.md](runbooks/TlsCertificateExpiry.md) |
 
 ## Deployment
 

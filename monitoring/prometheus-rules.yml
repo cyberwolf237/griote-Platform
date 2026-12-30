@@ -138,6 +138,7 @@ groups:
         annotations:
           summary: "Certificat TLS bientôt expiré"
           description: "Le certificat TLS de {{ $labels.instance }} expire dans moins de 14 jours."
+          runbook_url: "https://github.com/griote-project/griote-Platform/blob/main/monitoring/runbooks/TlsCertificateExpiry.md"
 
       - alert: TlsCertificateExpiryCritical
         expr: probe_ssl_earliest_cert_expiry{job="blackbox-public"} - time() < 3 * 86400
@@ -147,3 +148,4 @@ groups:
         annotations:
           summary: "Expiration imminente du certificat TLS"
           description: "Le certificat TLS de {{ $labels.instance }} expire dans moins de 3 jours."
+          runbook_url: "https://github.com/griote-project/griote-Platform/blob/main/monitoring/runbooks/TlsCertificateExpiry.md"
