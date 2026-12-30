@@ -18,16 +18,16 @@ class JobMetricsTest {
         SimpleMeterRegistry registry = new SimpleMeterRegistry();
         JobMetrics metrics = new JobMetrics(registry, Clock.fixed(now, ZoneOffset.UTC), "scheduled_publication");
 
-        assertThat(registry.get("griote.job.last.success.timestamp").tag("job", "scheduled_publication").gauge().value())
+        assertThat(registry.get("griote.job.last.success.timestamp").tag("task", "scheduled_publication").gauge().value())
                 .isZero();
 
         Timer.Sample sample = metrics.start();
         metrics.recordSuccess();
         metrics.stop(sample);
 
-        assertThat(registry.get("griote.job.last.success.timestamp").tag("job", "scheduled_publication").gauge().value())
+        assertThat(registry.get("griote.job.last.success.timestamp").tag("task", "scheduled_publication").gauge().value())
                 .isEqualTo(now.toEpochMilli() / 1000.0);
-        assertThat(registry.get("griote.job.duration").tag("job", "scheduled_publication").timer().count())
+        assertThat(registry.get("griote.job.duration").tag("task", "scheduled_publication").timer().count())
                 .isEqualTo(1);
     }
 
@@ -40,9 +40,9 @@ class JobMetricsTest {
         Timer.Sample sample = metrics.start();
         metrics.stop(sample);
 
-        assertThat(registry.get("griote.job.last.success.timestamp").tag("job", "proof_retention").gauge().value())
+        assertThat(registry.get("griote.job.last.success.timestamp").tag("task", "proof_retention").gauge().value())
                 .isZero();
-        assertThat(registry.get("griote.job.duration").tag("job", "proof_retention").timer().count())
+        assertThat(registry.get("griote.job.duration").tag("task", "proof_retention").timer().count())
                 .isEqualTo(1);
     }
 }
