@@ -164,8 +164,8 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "time() - griote_job_last_success_timestamp_seconds",
-          "legendFormat": "{{job}}"
+          "expr": "time() - (griote_job_last_success_timestamp_seconds > 0)",
+          "legendFormat": "{{task}}"
         }
       ],
       "fieldConfig": {
@@ -193,7 +193,7 @@
         {
           "refId": "A",
           "expr": "griote_job_duration_seconds_max",
-          "legendFormat": "{{job}}"
+          "legendFormat": "{{task}}"
         }
       ],
       "fieldConfig": {
